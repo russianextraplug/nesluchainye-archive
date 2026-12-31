@@ -136,3 +136,101 @@ main{position:relative}
 @media(max-width:720px){.hero-fallback img{width:min(90vw,46vh)}}
 .hero-fallback img{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 @media(prefers-reduced-motion:reduce){.hero-fallback img{transform:none}}
+
+/* V2 photo edit. The photograph, not a decorative effect, is the subject.
+   Source photographs contain real frame cuts; the edge must belong to an
+   actual exposure plane instead of floating in empty space. */
+:root{--space:clamp(24px,4vw,64px);--gutter:clamp(20px,4.2vw,76px)}
+.scene-copy{padding-block:24px}
+.scene-title{font-weight:700;letter-spacing:-.035em;text-transform:none}
+#intro .scene-title{text-transform:uppercase}
+#intro .scene-copy .eyebrow{letter-spacing:0;text-transform:none;font-weight:400;color:#cecec1;font-size:clamp(14px,1.2vw,18px)}
+.hero-stage::before{display:none}
+.hero-fallback img{filter:none}
+.hero-fallback:has(img)::before,.hero-fallback:has(img)::after{display:none}
+#faces .scene-title{color:var(--paper)}
+/* Natural source aspect ratios guarantee zero extra crop or invented anatomy. */
+.portrait--source-crop{
+  --ratio:1;--exposure-h:clamp(300px,70svh,860px);
+  width:min(100%,calc(var(--exposure-h) * var(--ratio)));
+  height:auto;max-width:100%;aspect-ratio:var(--ratio);
+  align-self:end;justify-self:center;filter:none!important;
+  border:0;border-radius:0;box-shadow:none;overflow:visible;
+}
+.portrait--source-crop img{width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:1}
+[data-photo-index="1"]{--ratio:0.7492187500}
+[data-photo-index="2"]{--ratio:0.9335324869}
+[data-photo-index="3"]{--ratio:1.6393442623}
+[data-photo-index="4"]{--ratio:1.2809564475}
+[data-photo-index="5"]{--ratio:1.0000000000}
+[data-photo-index="6"]{--ratio:0.8684405026}
+[data-photo-index="7"]{--ratio:0.4298245614}
+#day .scene-inner{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:var(--space)}
+#day .scene-copy{padding-bottom:24px}
+#day .photo-stage{width:calc(100% + var(--gutter));margin-inline:0;justify-self:start}
+#day .portrait--source-crop{
+  --exposure-h:calc(var(--vh) - var(--head) - var(--space));
+  height:auto;justify-self:end;background:#d0cec3;
+}
+/* A two-image contact strip; the photograph planes meet at a decisive seam. */
+#faces .scene-inner,#night .scene-inner,#together .scene-inner{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;
+  gap:24px;align-items:end
+}
+#faces .scene-copy,#night .scene-copy{display:block;padding:0;text-align:left;grid-column:1;grid-row:1}
+#faces .scene-title,#night .scene-title,#together .scene-title{font-size:clamp(3.4rem,9.4vw,12rem);line-height:.94}
+#faces .photo-stage,#night .photo-stage,#together .photo-stage{
+  grid-column:1;grid-row:2;width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter));
+}
+#faces .photo-grid,#night .photo-grid{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:end
+}
+#faces .photo-grid .portrait--source-crop:nth-child(n){
+  --exposure-h:clamp(260px,66svh,790px);height:auto;background:#303127;
+}
+#faces .photo-grid .portrait--source-crop:first-child{justify-self:end;background:#2d2e26}
+#faces .photo-grid .portrait--source-crop:nth-child(2){justify-self:start;background:#38392e}
+/* Wide night frames retain every originally visible person, with no cover-crop. */
+#night .photo-grid{gap:8px}
+#night .photo-grid .portrait--source-crop:nth-child(n){--exposure-h:clamp(240px,63svh,770px);height:auto;background:#1d1e1a}
+#night .photo-grid .portrait--source-crop:first-child{justify-self:end}
+#night .photo-grid .portrait--source-crop:nth-child(2){justify-self:start;background:#23241e}
+/* The group whose rightmost subject was already clipped belongs at the right
+   page edge. The independent standing portrait on the left is not enlarged
+   beyond its actual source boundaries. */
+#together .scene-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}
+#together .photo-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px)}
+#together .photo-grid .portrait--source-crop:nth-child(n){--exposure-h:clamp(280px,66svh,800px);height:auto}
+#together [data-photo-index="6"]{grid-column:2;grid-row:1;justify-self:end;background:#cfcec4}
+#together [data-photo-index="7"]{grid-column:1;grid-row:1;justify-self:end}
+/* Small displays should show full compositions rather than thumbnail pairs. */
+@media(max-width:720px){
+ :root{--gutter:clamp(16px,4.2vw,28px);--space:24px}
+ .scene-copy,#day .scene-copy{padding-block:0}
+ #day .scene-inner,#faces .scene-inner,#night .scene-inner,#together .scene-inner{
+   grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px
+ }
+ #day .scene-title,#faces .scene-title,#night .scene-title,#together .scene-title{font-size:clamp(2.8rem,13vw,6rem)}
+ #day .photo-stage,#faces .photo-stage,#night .photo-stage,#together .photo-stage{
+   width:calc(100% + 2 * var(--gutter));margin-inline:calc(-1 * var(--gutter))
+ }
+ #day .portrait--source-crop{width:100%;height:auto;max-width:100%;justify-self:end}
+ #faces .photo-grid,#night .photo-grid,#together .photo-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:20px}
+ #faces .photo-grid .portrait--source-crop:nth-child(n),#night .photo-grid .portrait--source-crop:nth-child(n),#together .photo-grid .portrait--source-crop:nth-child(n){
+   height:auto;--exposure-h:clamp(280px,62svh,660px);justify-self:center
+ }
+ #night .photo-grid .portrait--source-crop:nth-child(n){width:100%}
+ #together .scene-copy{grid-template-columns:1fr auto;gap:12px}
+ #together [data-photo-index="7"]{grid-column:1;grid-row:1}
+ #together [data-photo-index="6"]{grid-column:1;grid-row:2;justify-self:end;width:100%}
+}
+@media(max-width:360px){#together .scene-copy{grid-template-columns:1fr}}
+/* One continuous photographic stage per chapter, not floating boxes. */
+#faces .photo-grid .portrait--source-crop:nth-child(n),
+#night .photo-grid .portrait--source-crop:nth-child(n),
+#together [data-photo-index="6"]{background:transparent}
+@media(min-width:721px){
+ #night .photo-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(16px,2.4vw,36px)}
+ #night .photo-grid .portrait--source-crop:first-child{width:100%;justify-self:start}
+ #night .photo-grid .portrait--source-crop:nth-child(2){width:100%;justify-self:end}
+}

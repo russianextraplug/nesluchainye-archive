@@ -134,3 +134,5 @@ main{position:relative}
 @supports not(overflow:clip){html,body{overflow-x:hidden}.hero-stage{overflow:hidden}}
 .hero-fallback:has(img)::before,.hero-fallback:has(img)::after{display:none}.hero-fallback img{width:min(50vw,58vh);max-height:90%;filter:drop-shadow(0 22px 40px #0007)}
 @media(max-width:720px){.hero-fallback img{width:min(90vw,46vh)}}
+.hero-fallback img{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.hero-fallback img{transform:none}}

@@ -19,7 +19,7 @@
       <a href="#night">Моменты</a>
       <a href="#together">Рядом</a>
     </nav>
-    <div class="progress">
+    <div class="progress" role="group" aria-label="Положение в архиве">
       <span class="chapter-count" aria-live="polite" aria-atomic="true">01 / 05</span>
       <span class="progress-track" aria-hidden="true"><span class="progress-fill"></span></span>
     </div>
@@ -33,7 +33,7 @@
           <div id="hero3d" aria-hidden="true"></div>
         </div>
         <div class="scene-copy">
-          <h1 class="scene-title" id="intro-title">НЕСЛУЧАЙНЫЕ</h1>
+          <h1 class="scene-title" id="intro-title">Неслучайные</h1>
           <p class="eyebrow">Архив друзей</p>
         </div>
       </div>
@@ -41,11 +41,11 @@
     <section class="scene scene--light" id="day" data-scene="1" aria-labelledby="day-title">
       <div class="scene-inner">
         <div class="scene-copy">
-          <h2 class="scene-title" id="day-title">ВМЕСТЕ<span aria-hidden="true">.</span></h2>
+          <h2 class="scene-title" id="day-title">Вместе</h2>
         </div>
         <div class="photo-stage">
-          <figure class="portrait portrait--group">
-            <img src="./assets/photo-1.webp" alt="Трое друзей позируют вместе при дневном свете." decoding="async">
+          <figure class="portrait portrait--group portrait--source-crop portrait--edge-bottom" data-photo-index="1">
+              <img src="./assets/photo-1.webp" alt="Трое друзей позируют вместе при дневном свете." decoding="async">
           </figure>
         </div>
       </div>
@@ -53,14 +53,14 @@
     <section class="scene scene--dark" id="faces" data-scene="2" aria-labelledby="faces-title">
       <div class="scene-inner">
         <div class="scene-copy">
-          <h2 class="scene-title" id="faces-title">БЕЗ ПОЗЫ<span aria-hidden="true">.</span></h2>
+          <h2 class="scene-title" id="faces-title">Лица</h2>
         </div>
         <div class="photo-stage">
           <div class="photo-grid">
-            <figure class="portrait portrait--expressive">
+            <figure class="portrait portrait--expressive portrait--source-crop portrait--edge-bottom" data-photo-index="2">
               <img src="./assets/photo-2.webp" alt="Портрет молодого человека с выразительной мимикой." decoding="async">
             </figure>
-            <figure class="portrait portrait--jacket">
+            <figure class="portrait portrait--jacket portrait--source-crop portrait--edge-bottom" data-photo-index="5">
               <img src="./assets/photo-5.webp" alt="Молодой человек в чёрной куртке." decoding="async">
             </figure>
           </div>
@@ -70,14 +70,14 @@
     <section class="scene scene--dark" id="night" data-scene="3" aria-labelledby="night-title">
       <div class="scene-inner">
         <div class="scene-copy">
-          <h2 class="scene-title" id="night-title">ВНЕ ВРЕМЕНИ<span aria-hidden="true">.</span></h2>
+          <h2 class="scene-title" id="night-title">Моменты</h2>
         </div>
         <div class="photo-stage">
           <div class="photo-grid">
-            <figure class="portrait portrait--night">
+            <figure class="portrait portrait--night portrait--source-crop portrait--edge-bottom" data-photo-index="3">
               <img src="./assets/photo-3.webp" alt="Двое друзей на ночной фотографии." decoding="async">
             </figure>
-            <figure class="portrait portrait--blur">
+            <figure class="portrait portrait--blur portrait--source-crop portrait--edge-bottom" data-photo-index="4">
               <img src="./assets/photo-4.webp" alt="Несколько друзей на кадре с размытым движением." decoding="async">
             </figure>
           </div>
@@ -87,19 +87,18 @@
     <section class="scene scene--light" id="together" data-scene="4" aria-labelledby="together-title">
       <div class="scene-inner">
         <div class="scene-copy">
-          <h2 class="scene-title" id="together-title">РЯДОМ<span aria-hidden="true">.</span></h2>
+          <h2 class="scene-title" id="together-title">Рядом</h2>
           <a class="end-link" href="#intro">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
             К началу
           </a>
         </div>
         <div class="photo-stage">
           <div class="photo-grid">
-            <figure class="portrait portrait--group">
+            <figure class="portrait portrait--group portrait--source-crop portrait--edge-right" data-photo-index="6">
               <img src="./assets/photo-6.webp" alt="Трое друзей стоят рядом." decoding="async">
             </figure>
-            <figure class="portrait portrait--white">
-              <img src="./assets/photo-7.webp" alt="Портрет молодого человека в белой футболке." decoding="async">
+            <figure class="portrait portrait--white portrait--source-crop portrait--edge-bottom" data-photo-index="7">
+              <img src="./assets/photo-7.webp" alt="Портрет молодого человека в белой рубашке." decoding="async">
             </figure>
           </div>
         </div>

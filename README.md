@@ -13,3 +13,6 @@
 - GSAP used for local scroll and fragment animations. Manrope OFL included. THIRD-party notices bundled.
 
 No liquid glass. No external API or account data required. No tracking.
+
+## V2
+Applied Unslop by Damir Sokolovsky (https://github.com/heydamir/unslop, CC BY 4.0) as an editorial design and motion audit. See `UNSLOP-NOTES.md` in the source package; public notices in `assets/ATTRIBUTION.txt`. Original people are retained rather than generated or filled out beyond source framing. Photographs animate as whole images, without fragment seams.
